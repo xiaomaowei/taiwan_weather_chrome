@@ -84,6 +84,13 @@ const I18N_STRINGS = {
     summaryCool: "天氣清涼，出門可添件衣",
     summaryNormal: "天氣舒適，祝您有美好的一天",
     summaryAlertPrefix: "⚠️ 氣象警特報：",
+    warningBannerLabel: "氣象警特報",
+    warningDemoTag: "示範",
+    warningUnavailable: "氣象警特報暫時無法更新",
+    warningNoKey: "未設定 CWA API 授權碼，無法取得警特報",
+    warningIssueTime: "發布時間：",
+    warningMoreDetails: "查看其他警特報 ($COUNT$)",
+    warningOfficialLink: "氣象署警特報詳情 ↗",
   },
   en: {
     settingsTitle: "Settings", settingsAriaLabel: "Settings", settingsPageTitle: "Settings",
@@ -143,6 +150,13 @@ const I18N_STRINGS = {
     summaryCool: "Cool weather — bring a light jacket",
     summaryNormal: "Comfortable weather — enjoy your day",
     summaryAlertPrefix: "⚠️ Weather Alert: ",
+    warningBannerLabel: "Weather Warnings",
+    warningDemoTag: "DEMO",
+    warningUnavailable: "Weather warnings temporarily unavailable",
+    warningNoKey: "CWA API key not set for weather warnings",
+    warningIssueTime: "Issued: ",
+    warningMoreDetails: "View additional warnings ($COUNT$)",
+    warningOfficialLink: "CWA Warning Details ↗",
   }
 };
 
@@ -261,6 +275,19 @@ const testCwaKeyBtn      = document.getElementById("test-cwa-key-btn");
 const cwaKeyTestResult   = document.getElementById("cwa-key-test-result");
 const testMoenvKeyBtn    = document.getElementById("test-moenv-key-btn");
 const moenvKeyTestResult = document.getElementById("moenv-key-test-result");
+
+// Weather Warning Banner DOM references
+const weatherWarningBanner       = document.getElementById("weather-warning-banner");
+const warningMainIconEl          = document.getElementById("warning-main-icon");
+const warningDemoTagEl           = document.getElementById("warning-demo-tag");
+const warningMainTitleEl         = document.getElementById("warning-main-title");
+const warningCountyTagEl         = document.getElementById("warning-county-tag");
+const warningMetaRowEl           = document.getElementById("warning-meta-row");
+const warningIssueTimeEl         = document.getElementById("warning-issue-time");
+const warningDetailsCollapseEl   = document.getElementById("warning-details-collapse");
+const warningDetailsSummaryEl    = document.getElementById("warning-details-summary");
+const warningAdditionalListEl    = document.getElementById("warning-additional-list");
+const warningOfficialLinkEl      = document.getElementById("warning-official-link");
 
 // ── Storage Helpers ────────────────────────────────────────────────────────────
 const storage = {
@@ -402,17 +429,8 @@ function getMockWeatherData(county, township) {
 }
 
 // ── Weather Icons ─────────────────────────────────────────────────────────────
-// ── Today's Summary Generator ─────────────────────────────────────────────────
-function generateTodaySummary(current, aqiVal, weatherAlerts) {
-  // If there are official weather alerts, show them first (alert mode)
-  if (weatherAlerts && weatherAlerts.length > 0) {
-    const alertNames = weatherAlerts.slice(0, 2).join('、');
-    return {
-      icon: '⚠️',
-      text: t('summaryAlertPrefix') + alertNames,
-      isAlert: true
-    };
-  }
+// ── Today's Summary Generator (Normal Weather Summary) ─────────────────────────
+function generateTodaySummary(current, aqiVal) {
   // Hourly rain intensity, tiered by CWA-style severity
   const rain = current.rainAmount;
   if (rain && typeof rain === 'object') {
@@ -449,8 +467,8 @@ function generateTodaySummary(current, aqiVal, weatherAlerts) {
   return { icon: '🌤️', text: t('summaryNormal'), isAlert: false };
 }
 
-function renderTodaySummary(current, aqiVal, weatherAlerts) {
-  const summary = generateTodaySummary(current, aqiVal, weatherAlerts);
+function renderTodaySummary(current, aqiVal) {
+  const summary = generateTodaySummary(current, aqiVal);
   todaySummaryIcon.textContent = summary.icon;
   todaySummaryText.textContent = summary.text;
   todaySummaryBar.classList.remove('hidden', 'alert-mode');
@@ -560,47 +578,402 @@ function renderRainTrend(windowObj) {
   rainTrendSection.classList.remove("hidden");
 }
 
-// ── Weather Alert Fetch (CWA W-C0033-001) ────────────────────────────────────
-async function fetchWeatherAlerts(county, apiKey) {
-  try {
-    const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization=${apiKey}&locationName=${encodeURIComponent(county)}`;
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const json = await res.json();
-    if (json.success !== 'true') return [];
+// ── Dedicated Weather Warnings System (CWA W-C0033-001) ───────────────────────
+function getAlertPriority(alert) {
+  const text = `${alert.phenomena || ""} ${alert.significance || ""} ${alert.title || ""}`;
+  if (/颱風/i.test(text)) return 1000;
+  if (/超大豪雨/i.test(text)) return 900;
+  if (/大豪雨/i.test(text)) return 850;
+  if (/豪雨/i.test(text)) return 800;
+  if (/大雨/i.test(text)) return 700;
+  if (/海嘯/i.test(text)) return 650;
+  if (/強風|陸上強風/i.test(text)) return 600;
+  if (/低溫/i.test(text)) {
+    if (/紅|非常寒冷/i.test(text)) return 550;
+    if (/橙/i.test(text)) return 530;
+    if (/黃|寒冷/i.test(text)) return 500;
+    return 480;
+  }
+  if (/高溫/i.test(text)) {
+    if (/紅/i.test(text)) return 450;
+    if (/橙/i.test(text)) return 420;
+    if (/黃/i.test(text)) return 400;
+    return 380;
+  }
+  if (/濃霧/i.test(text)) return 300;
+  if (/熱帶性低氣壓/i.test(text)) return 250;
+  if (/長浪/i.test(text)) return 200;
+  return 100;
+}
 
-    const locations = json?.records?.location || [];
-    const alerts = [];
+function getAlertIcon(alert) {
+  const text = `${alert.phenomena || ""} ${alert.significance || ""} ${alert.title || ""}`;
+  if (/颱風/i.test(text)) return "🌀";
+  if (/超大豪雨|大豪雨|豪雨/i.test(text)) return "⛈️";
+  if (/大雨/i.test(text)) return "🌧️";
+  if (/強風|陸上強風/i.test(text)) return "💨";
+  if (/低溫/i.test(text)) return "❄️";
+  if (/高溫/i.test(text)) return "☀️";
+  if (/濃霧/i.test(text)) return "🌫️";
+  if (/長浪|海嘯/i.test(text)) return "🌊";
+  return "⚠️";
+}
 
-    locations.forEach(loc => {
-      const elements = loc.weatherElement || [];
-      elements.forEach(el => {
-        const times = el.time || [];
-        times.forEach(t => {
-          const param = t.parameter;
-          const phenomenon = param?.parameterName || param?.ParameterName || '';
-          const significance = param?.parameterValue || param?.ParameterValue || '';
-          if (phenomenon && phenomenon !== '無' && phenomenon !== '') {
-            const alertStr = significance ? `${phenomenon}${significance}` : phenomenon;
-            if (!alerts.includes(alertStr)) alerts.push(alertStr);
-          }
-        });
+function parseWarningTimeMs(timeStr) {
+  if (!timeStr) return NaN;
+  const direct = Date.parse(timeStr);
+  if (!isNaN(direct)) return direct;
+  const withT = Date.parse(timeStr.replace(" ", "T"));
+  if (!isNaN(withT)) return withT;
+  if (!timeStr.includes("T")) {
+    const withSlash = Date.parse(timeStr.replace(/-/g, "/"));
+    if (!isNaN(withSlash)) return withSlash;
+  }
+  return NaN;
+}
+
+function parseCwaWarningPayload(json, targetCounty) {
+  if (!json || typeof json !== "object") {
+    return { status: "malformed", alerts: [] };
+  }
+  if (json.success !== "true") {
+    return { status: "error", alerts: [] };
+  }
+  if (!json.records || typeof json.records !== "object") {
+    return { status: "malformed", alerts: [] };
+  }
+  if (typeof targetCounty !== "string" || !targetCounty.trim()) {
+    return { status: "malformed", alerts: [] };
+  }
+
+  const records = json.records;
+  const rawLocations = records.location ?? records.record;
+  if (!Array.isArray(rawLocations)) {
+    return { status: "malformed", alerts: [] };
+  }
+
+  // Validate every location entry in the array
+  for (const loc of rawLocations) {
+    if (!loc || typeof loc !== "object" || typeof loc.locationName !== "string") {
+      return { status: "malformed", alerts: [] };
+    }
+  }
+
+  const normTarget = targetCounty.replace(/台/g, "臺").trim();
+  const matchedLocations = rawLocations.filter(loc => {
+    const locName = loc.locationName.replace(/台/g, "臺").trim();
+    return locName === normTarget;
+  });
+
+  // Legitimate empty CWA data: if county is not listed, zero active warnings
+  if (matchedLocations.length === 0) {
+    return { status: "ok", alerts: [] };
+  }
+
+  const nowMs = Date.now();
+  const activeAlerts = [];
+  const seenKeys = new Set();
+
+  for (const loc of matchedLocations) {
+    if (!loc.hazardConditions || typeof loc.hazardConditions !== "object") {
+      return { status: "malformed", alerts: [] };
+    }
+
+    const hazardConditions = loc.hazardConditions;
+    let rawHazards = null;
+
+    if (Array.isArray(hazardConditions.hazards)) {
+      rawHazards = hazardConditions.hazards;
+    } else if (Array.isArray(hazardConditions)) {
+      rawHazards = hazardConditions;
+    } else if (hazardConditions.hazards && typeof hazardConditions.hazards === "object") {
+      rawHazards = [hazardConditions.hazards];
+    } else {
+      return { status: "malformed", alerts: [] };
+    }
+
+    for (const hazard of rawHazards) {
+      if (!hazard || typeof hazard !== "object") {
+        return { status: "malformed", alerts: [] };
+      }
+
+      if (hazard.info !== undefined && (hazard.info === null || typeof hazard.info !== "object")) {
+        return { status: "malformed", alerts: [] };
+      }
+
+      const info = (hazard.info && typeof hazard.info === "object") ? hazard.info : hazard;
+      const rawPhenomena = info.phenomena ?? info.Phenomena;
+      if (rawPhenomena === undefined || rawPhenomena === null || typeof rawPhenomena !== "string") {
+        return { status: "malformed", alerts: [] };
+      }
+
+      const phenomena = rawPhenomena.trim();
+      if (!phenomena || phenomena === "無") continue;
+
+      const rawSignificance = info.significance ?? info.Significance;
+      if (rawSignificance !== undefined && rawSignificance !== null && typeof rawSignificance !== "string") {
+        return { status: "malformed", alerts: [] };
+      }
+      const significance = (rawSignificance || "").trim();
+
+      const validTime = hazard.validTime || info.validTime;
+      if (validTime !== undefined && validTime !== null && typeof validTime !== "object") {
+        return { status: "malformed", alerts: [] };
+      }
+
+      const vt = validTime || {};
+      const startTime = String(vt.startTime || vt.StartTime || "").trim();
+      const endTime = String(vt.endTime || vt.EndTime || "").trim();
+
+      if (endTime) {
+        const endMs = parseWarningTimeMs(endTime);
+        // Only filter out if endMs is valid AND in the past
+        if (!isNaN(endMs) && endMs <= nowMs) {
+          continue; // genuinely expired
+        }
+        // If endMs is NaN, do not hide! Alert stays active.
+      }
+
+      const issueTime = String(
+        hazard.issueTime ||
+        info.issueTime ||
+        records.datasetInfo?.issueTime ||
+        records.issueTime ||
+        ""
+      ).trim();
+
+      const title = significance ? `${phenomena}${significance}` : phenomena;
+      const dedupeKey = `${title}_${startTime}_${endTime}`;
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+
+      activeAlerts.push({
+        phenomena,
+        significance,
+        title,
+        startTime,
+        endTime,
+        issueTime
       });
-    });
-    return alerts;
+    }
+  }
+
+  activeAlerts.sort((a, b) => {
+    const pDiff = getAlertPriority(b) - getAlertPriority(a);
+    if (pDiff !== 0) return pDiff;
+    return a.title.localeCompare(b.title, "zh-TW");
+  });
+
+  return { status: "ok", alerts: activeAlerts };
+}
+
+async function fetchCwaWarnings(county, apiKey) {
+  try {
+    const countyParam = (county || "").replace(/台/g, "臺");
+    const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization=${encodeURIComponent(apiKey)}&locationName=${encodeURIComponent(countyParam)}`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      return { status: "error", alerts: [] };
+    }
+    const json = await res.json();
+    return parseCwaWarningPayload(json, county);
   } catch (err) {
-    console.warn('[Popup] fetchWeatherAlerts failed:', err.message);
-    return [];
+    console.warn("[Popup] fetchCwaWarnings failed:", err.message);
+    return { status: "error", alerts: [] };
   }
 }
 
 function getMockWeatherAlerts(county) {
-  // Demo: randomly show typhoon alert for some counties
-  const rand = getSeedRandom(county + new Date().toDateString());
-  if (rand() < 0.25) {
-    return ['大雨特報', '陸上強風特報'];
+  // Deterministic mock alerts for demo mode, clearly labeled and includes Typhoon prominently
+  return [
+    {
+      phenomena: "颱風",
+      significance: "警報",
+      title: "陸上颱風警報",
+      issueTime: "2026-10-22 10:00",
+      startTime: "2026-10-22 10:00",
+      endTime: "2026-10-23 20:00"
+    },
+    {
+      phenomena: "豪雨",
+      significance: "特報",
+      title: "豪雨特報",
+      issueTime: "2026-10-22 11:30",
+      startTime: "2026-10-22 11:30",
+      endTime: "2026-10-23 18:00"
+    }
+  ];
+}
+
+function renderWarningBanner({ status, county, alerts, isDemo }) {
+  if (!weatherWarningBanner) return;
+
+  // Confirmed zero alerts: hide completely
+  if (status === "ok" && (!alerts || alerts.length === 0)) {
+    weatherWarningBanner.classList.add("hidden");
+    return;
   }
-  return [];
+
+  weatherWarningBanner.classList.remove("hidden");
+  const isEn = activeUILang === "en";
+
+  warningDemoTagEl.classList.add("hidden");
+  warningCountyTagEl.textContent = "";
+  warningMetaRowEl.classList.add("hidden");
+  if (warningDetailsCollapseEl) {
+    warningDetailsCollapseEl.open = false;
+    warningDetailsCollapseEl.classList.add("hidden");
+  }
+  warningAdditionalListEl.innerHTML = "";
+
+  warningOfficialLinkEl.href = isEn
+    ? "https://www.cwa.gov.tw/V8/E/P/Warning/FIFOWS.html"
+    : "https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html";
+  warningOfficialLinkEl.textContent = t("warningOfficialLink");
+
+  if (status === "no_key") {
+    warningMainIconEl.textContent = "ℹ️";
+    warningMainTitleEl.textContent = t("warningNoKey");
+    return;
+  }
+
+  if (status === "error" || status === "malformed") {
+    warningMainIconEl.textContent = "⚠️";
+    warningMainTitleEl.textContent = t("warningUnavailable");
+    if (county) {
+      warningCountyTagEl.textContent = isEn
+        ? (typeof getCountyNameEn === "function" ? getCountyNameEn(county) : county)
+        : county;
+    }
+    return;
+  }
+
+  if (isDemo) {
+    warningDemoTagEl.classList.remove("hidden");
+    warningDemoTagEl.textContent = t("warningDemoTag");
+  }
+
+  const primaryAlert = alerts[0];
+  warningMainIconEl.textContent = getAlertIcon(primaryAlert);
+
+  const displayTitle = isEn
+    ? (typeof translateWarningTitle === "function" ? translateWarningTitle(primaryAlert.title, "en") : primaryAlert.title)
+    : primaryAlert.title;
+  warningMainTitleEl.textContent = displayTitle;
+
+  if (county) {
+    warningCountyTagEl.textContent = isEn
+      ? (typeof getCountyNameEn === "function" ? getCountyNameEn(county) : county)
+      : county;
+  }
+
+  if (primaryAlert.issueTime) {
+    warningMetaRowEl.classList.remove("hidden");
+    warningIssueTimeEl.textContent = `${t("warningIssueTime")}${primaryAlert.issueTime}`;
+  }
+
+  if (alerts.length > 1) {
+    const secCount = alerts.length - 1;
+    warningDetailsSummaryEl.textContent = t("warningMoreDetails").replace("$COUNT$", secCount);
+    warningDetailsCollapseEl.classList.remove("hidden");
+
+    for (let i = 1; i < alerts.length; i++) {
+      const secAlert = alerts[i];
+      const itemEl = document.createElement("div");
+      itemEl.className = "warning-sub-item";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "warning-sub-title";
+      const secIcon = getAlertIcon(secAlert);
+      const secTitle = isEn
+        ? (typeof translateWarningTitle === "function" ? translateWarningTitle(secAlert.title, "en") : secAlert.title)
+        : secAlert.title;
+      titleSpan.textContent = `${secIcon} ${secTitle}`;
+      itemEl.appendChild(titleSpan);
+
+      if (secAlert.issueTime) {
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "warning-sub-time";
+        timeSpan.textContent = secAlert.issueTime;
+        itemEl.appendChild(timeSpan);
+      }
+
+      warningAdditionalListEl.appendChild(itemEl);
+    }
+  }
+}
+
+let warningFetchSeq = 0;
+
+function resetWarningBanner() {
+  warningFetchSeq++;
+  if (!weatherWarningBanner) return;
+  weatherWarningBanner.classList.add("hidden");
+  warningMainTitleEl.textContent = "";
+  warningCountyTagEl.textContent = "";
+  warningIssueTimeEl.textContent = "";
+  warningMetaRowEl.classList.add("hidden");
+  if (warningDetailsCollapseEl) {
+    warningDetailsCollapseEl.open = false;
+    warningDetailsCollapseEl.classList.add("hidden");
+  }
+  warningAdditionalListEl.innerHTML = "";
+  warningDemoTagEl.classList.add("hidden");
+}
+
+async function updateWeatherWarnings(county) {
+  const thisSeq = ++warningFetchSeq;
+  if (weatherWarningBanner) {
+    weatherWarningBanner.classList.add("hidden");
+    warningDemoTagEl.classList.add("hidden");
+    warningMetaRowEl.classList.add("hidden");
+    if (warningDetailsCollapseEl) {
+      warningDetailsCollapseEl.open = false;
+      warningDetailsCollapseEl.classList.add("hidden");
+    }
+    warningAdditionalListEl.innerHTML = "";
+  }
+
+  if (currentSettings.demoMode) {
+    const mockAlerts = getMockWeatherAlerts(county);
+    renderWarningBanner({
+      status: "ok",
+      county,
+      alerts: mockAlerts,
+      isDemo: true
+    });
+    return;
+  }
+
+  const apiKey = currentSettings.apiKey?.trim();
+  if (!apiKey) {
+    renderWarningBanner({
+      status: "no_key",
+      county,
+      alerts: [],
+      isDemo: false
+    });
+    return;
+  }
+
+  try {
+    const result = await fetchCwaWarnings(county, apiKey);
+    if (thisSeq !== warningFetchSeq) return;
+    renderWarningBanner({
+      status: result.status,
+      county,
+      alerts: result.alerts || [],
+      isDemo: false
+    });
+  } catch (err) {
+    if (thisSeq !== warningFetchSeq) return;
+    renderWarningBanner({
+      status: "error",
+      county,
+      alerts: [],
+      isDemo: false
+    });
+  }
 }
 
 function getWeatherIconKey(wxText) {
@@ -737,10 +1110,15 @@ function getForecastDayLabel(dayIndex, dayOfWeek) {
 // ── UI State Helpers ──────────────────────────────────────────────────────────
 function showLoading(on) {
   loadingPanel.classList.toggle("hidden", !on);
-  if (on) { weatherContent.classList.add("hidden"); errorPanel.classList.add("hidden"); }
+  if (on) {
+    resetWarningBanner();
+    weatherContent.classList.add("hidden");
+    errorPanel.classList.add("hidden");
+  }
 }
 
 function showError(msg) {
+  resetWarningBanner();
   loadingPanel.classList.add("hidden");
   weatherContent.classList.add("hidden");
   errorPanel.classList.remove("hidden");
@@ -875,14 +1253,17 @@ function renderWeather(weatherData, fromCache = false, cacheAge = "") {
   if (currentSettings.demoMode) {
     const mock = getMockAqiData(loc.county, loc.township);
     renderAirQuality(mock.aqi, mock.pm25, mock.stationName);
-    const mockAlerts = getMockWeatherAlerts(loc.county);
-    renderTodaySummary({ temp: current.temp, rainProb: current.rainProb, rainAmount: current.rainAmount },
-      mock.aqi, mockAlerts);
-    return;
+    renderTodaySummary({ temp: current.temp, rainProb: current.rainProb, rainAmount: current.rainAmount }, mock.aqi);
+  } else {
+    // Non-demo: initial summary, then fetchAirQuality updates it
+    renderTodaySummary({ temp: current.temp, rainProb: current.rainProb, rainAmount: current.rainAmount }, "--");
+    if (loc) fetchAirQuality(loc.county, loc.township);
   }
 
-  // Non-demo: fetchAirQuality handles AQI + summary + alerts
-  if (loc) fetchAirQuality(loc.county, loc.township);
+  // Independently trigger official weather warning check
+  if (loc) {
+    updateWeatherWarnings(loc.county);
+  }
 }
 
 // ── Air Quality (AQI & PM2.5) ─────────────────────────────────────────────────
@@ -978,13 +1359,7 @@ async function fetchAirQuality(county, township) {
     const rainPStr = rainProbEl.textContent.replace('%','');
     const past1hrTxt = rainAmountEl.textContent.replace(' mm','');
     const currentSnap = { temp: tempStr, rainProb: rainPStr, rainAmount: { past1hr: past1hrTxt, now: '0' } };
-    if (currentSettings.apiKey?.trim()) {
-      fetchWeatherAlerts(county, currentSettings.apiKey).then(alerts => {
-        renderTodaySummary(currentSnap, aqiVal, alerts);
-      }).catch(() => renderTodaySummary(currentSnap, aqiVal, []));
-    } else {
-      renderTodaySummary(currentSnap, aqiVal, []);
-    }
+    renderTodaySummary(currentSnap, aqiVal);
   } catch (err) {
     console.warn("AQI fetch error:", err.message);
     renderAirQuality("--", "--", t("aqiFetchFailed"));
@@ -1029,6 +1404,7 @@ function renderFavoritesBar() {
 }
 
 function switchToLocation(idx) {
+  resetWarningBanner();
   activeLocationIdx = idx;
   renderFavoritesBar();
   fetchWeather();
@@ -1510,3 +1886,16 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    parseCwaWarningPayload,
+    getAlertPriority,
+    getAlertIcon,
+    getMockWeatherAlerts,
+    generateTodaySummary,
+    renderWarningBanner,
+    resetWarningBanner,
+    updateWeatherWarnings,
+    currentSettings
+  };
+}

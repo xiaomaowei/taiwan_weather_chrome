@@ -84,6 +84,31 @@
         </div>
       </div>
 
+      <!-- Official Weather Warning Banner -->
+      <section id="weather-warning-banner" class="weather-warning-banner hidden" data-i18n-aria-label="warningBannerLabel" aria-label="氣象警特報" aria-live="polite">
+        <div class="warning-banner-main-row">
+          <div class="warning-title-wrap">
+            <span id="warning-main-icon" class="warning-icon" aria-hidden="true">⚠️</span>
+            <span id="warning-demo-tag" class="warning-demo-tag hidden" data-i18n="warningDemoTag">示範</span>
+            <span id="warning-main-title" class="warning-title">--</span>
+          </div>
+          <span id="warning-county-tag" class="warning-county-tag"></span>
+        </div>
+
+        <div id="warning-meta-row" class="warning-meta-row hidden">
+          <span id="warning-issue-time" class="warning-issue-time"></span>
+        </div>
+
+        <details id="warning-details-collapse" class="warning-details-collapse hidden">
+          <summary id="warning-details-summary" class="warning-details-summary"></summary>
+          <div id="warning-additional-list" class="warning-additional-list"></div>
+        </details>
+
+        <div class="warning-link-row">
+          <a id="warning-official-link" class="warning-official-link" href="https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html" target="_blank" rel="noopener noreferrer" data-i18n="warningOfficialLink">氣象署警特報詳情 ↗</a>
+        </div>
+      </section>
+
       <!-- Current Weather Display Card -->
       <section class="current-weather-card">
         <div class="current-weather-top-row">
@@ -97,7 +122,7 @@
             </div>
           </div>
   
-          <!-- Weather Alert / Today's Summary Banner -->
+          <!-- Today's Summary Banner -->
           <div id="today-summary-bar" class="today-summary-bar hidden">
             <span id="today-summary-icon" class="summary-icon">🌤️</span>
             <span id="today-summary-text" class="summary-text">--</span>

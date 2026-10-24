@@ -57,8 +57,24 @@ body {
   color: var(--text-color);
   width: 360px;
   height: 600px;
-  overflow: hidden;
+  max-height: 600px;
+  overflow-x: hidden;
+  overflow-y: auto;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar for body */
+body::-webkit-scrollbar {
+  width: 5px;
+}
+
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
 }
 
 /* App Container */
@@ -332,6 +348,174 @@ body {
 @keyframes rotate-loading {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+
+/* ── Dedicated Weather Warning Banner ────────────────────────────── */
+.weather-warning-banner {
+  background-color: var(--banner-bg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--wobbly-radius-btn);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  color: var(--banner-text);
+  margin: 2px 0 6px 0;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  max-width: 100%;
+}
+
+.weather-warning-banner.hidden {
+  display: none !important;
+}
+
+.warning-banner-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.warning-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.warning-icon {
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.warning-demo-tag {
+  font-size: 9px;
+  font-weight: 800;
+  background-color: var(--accent-secondary);
+  color: #4a3c31;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.warning-demo-tag.hidden {
+  display: none !important;
+}
+
+.warning-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--banner-text);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warning-county-tag {
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0 5px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.warning-meta-row {
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+
+.warning-meta-row.hidden {
+  display: none !important;
+}
+
+.warning-details-collapse {
+  margin-top: 2px;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 3px;
+}
+
+.warning-details-collapse.hidden {
+  display: none !important;
+}
+
+.warning-details-summary {
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--banner-text);
+  user-select: none;
+}
+
+.warning-details-summary:hover {
+  text-decoration: underline;
+}
+
+.warning-additional-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.warning-sub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  background-color: var(--details-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px 5px;
+  box-sizing: border-box;
+}
+
+.warning-sub-title {
+  font-weight: 700;
+  color: var(--text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warning-sub-time {
+  font-size: 9px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.warning-link-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1px;
+}
+
+.warning-official-link {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--banner-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.warning-official-link:hover {
+  opacity: 0.8;
 }
 
 /* Cute Buttons */

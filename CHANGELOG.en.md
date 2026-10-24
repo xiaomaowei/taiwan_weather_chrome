@@ -4,6 +4,14 @@ All notable changes and updates to the "Taiwan Weather Chrome Extension" are doc
 
 ---
 
+## [Unreleased]
+### Added
+- **Dedicated Official Weather Warning Banner**: Added a compact, hand-drawn weather warning banner directly between the location label (`current-location-label`) and the current weather card (`current-weather-card`). Fetches CWA official dataset `W-C0033-001`, parsing the schema (`records.location[].hazardConditions.hazards[].info` and `validTime`) with expiry filtering and county matching.
+- **Deterministic Severity Ordering & Native Expandable Details**: Warnings are deterministically prioritized with Typhoons (Land Typhoon Warning, etc.) prominently at the top, followed by extreme rainfall, strong winds, temperature extremes, etc. When multiple warnings are active, a native accessible `<details>` / `<summary>` element expands to show secondary warnings, with a safe static link to the official CWA warning page (FIFOWS.html).
+- **Decoupled Warning Lifecycle & Error Handling**: Warning banner fetches independently on weather render, unaffected by MOENV AQI status or station availability; confirmed zero alerts hide the banner; network/parse failures display an explicit localized temporarily unavailable state; unconfigured CWA key displays an advisory status; demo mode clearly displays a deterministic typhoon demo alert labeled with a DEMO badge.
+### Changed
+- **Decoupled Today's Summary from Warnings**: Removed duplicate official warning text from the inline today's summary bar, allowing it to focus exclusively on routine conditions (rain intensity, rain probability, temperature, and air quality).
+
 ## [v2.3.12] - 2026-06-29
 ### Added
 - **New "12-Hour Rainfall" trend strip**: A rainfall trend bar was added at the very bottom of the popup, showing hourly rainfall centered on the current time — from 6 hours back (actual) to 6 hours ahead (forecast) — with the period's cumulative total shown as "💧 X.X mm" in the top-right. Data comes from Open-Meteo hourly precipitation (`hourly=precipitation` with `past_days=1` / `forecast_days=2`); past and future hours are color-coded and the "Now" column is marked. The hourly array is fetched and cached together with the Settings page's "Update Frequency", but the displayed window re-aligns to the current time every time the popup opens. The background script's (`background.js`) periodic refresh also fetches and caches this data.

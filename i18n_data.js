@@ -489,6 +489,37 @@ function translateWindDir(windDir, lang) {
   return windDir;
 }
 
+// ── Weather Warning / Advisory Translation ────────────────────────────────────
+// Maps official CWA warning and advisory titles to English
+const WARNING_TITLE_EN = {
+  "颱風警報": "Typhoon Warning",
+  "陸上颱風警報": "Land Typhoon Warning",
+  "海上颱風警報": "Sea Typhoon Warning",
+  "海上陸上颱風警報": "Sea & Land Typhoon Warning",
+  "大雨特報": "Heavy Rain Advisory",
+  "豪雨特報": "Extremely Heavy Rain Advisory",
+  "大豪雨特報": "Torrential Rain Advisory",
+  "超大豪雨特報": "Extremely Torrential Rain Advisory",
+  "陸上強風特報": "Strong Wind Advisory",
+  "強風特報": "Strong Wind Advisory",
+  "低溫特報": "Low Temperature Advisory",
+  "低溫資訊": "Cold Surge Advisory",
+  "高溫資訊": "High Temperature Information",
+  "濃霧特報": "Dense Fog Advisory",
+  "長浪特報": "High Wave Advisory",
+  "熱帶性低氣壓特報": "Tropical Depression Advisory",
+  "海嘯警報": "Tsunami Warning"
+};
+
+function translateWarningTitle(title, lang) {
+  if (!title || lang !== "en") return title;
+  if (WARNING_TITLE_EN[title]) return WARNING_TITLE_EN[title];
+  for (const [zh, en] of Object.entries(WARNING_TITLE_EN)) {
+    if (title.includes(zh)) return title.replace(zh, en);
+  }
+  return title;
+}
+
 // ── Geographic Name Helpers ────────────────────────────────────────────────
 function getCountyNameEn(countyZh) {
   return COUNTY_NAME_EN[countyZh] || countyZh;
@@ -570,4 +601,19 @@ function searchGeoData(query) {
   });
 
   return results;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    COUNTY_NAME_EN,
+    TOWNSHIP_NAME_EN,
+    WARNING_TITLE_EN,
+    translateWarningTitle,
+    getCountyNameEn,
+    getTownshipNameEn,
+    formatLocationDisplay,
+    formatChipLabel,
+    translateWx,
+    translateWindDir
+  };
 }

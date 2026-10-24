@@ -286,5 +286,29 @@
   },
   "wxWindy": {
     "message": "Windy"
+  },
+  "warningBannerLabel": {
+    "message": "Weather Warnings"
+  },
+  "warningDemoTag": {
+    "message": "DEMO"
+  },
+  "warningUnavailable": {
+    "message": "Weather warnings temporarily unavailable"
+  },
+  "warningNoKey": {
+    "message": "CWA API key not set for weather warnings"
+  },
+  "warningIssueTime": {
+    "message": "Issued: "
+  },
+  "warningMoreDetails": {
+    "message": "View additional warnings ($COUNT$)",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "warningOfficialLink": {
+    "message": "CWA Warning Details ↗"
   }
 }

@@ -286,5 +286,29 @@
   },
   "wxWindy": {
     "message": "有風"
+  },
+  "warningBannerLabel": {
+    "message": "氣象警特報"
+  },
+  "warningDemoTag": {
+    "message": "示範"
+  },
+  "warningUnavailable": {
+    "message": "氣象警特報暫時無法更新"
+  },
+  "warningNoKey": {
+    "message": "未設定 CWA API 授權碼，無法取得警特報"
+  },
+  "warningIssueTime": {
+    "message": "發布時間："
+  },
+  "warningMoreDetails": {
+    "message": "查看其他警特報 ($COUNT$)",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "warningOfficialLink": {
+    "message": "氣象署警特報詳情 ↗"
   }
 }

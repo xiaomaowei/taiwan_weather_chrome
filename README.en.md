@@ -20,8 +20,8 @@ This is a Chrome browser weather extension tailored for Taiwan. Featuring a **wa
 * 🌦️ **Real-time Weather**: Temperature, apparent temperature, humidity, precipitation probability, wind speed/direction.
 * 🌧️ **Rainfall Alert**: Integrates CWA rain gauge API to display daily cumulative rainfall and hourly rainfall warnings (triggers a red breathing light alert when hourly rainfall ≥ 30 mm).
 * 📈 **12-Hour Rainfall Trend**: An hourly rainfall bar chart at the bottom of the popup, centered on "Now", showing the past 6 hours (actual observations) through the next 6 hours (forecast), with the period's cumulative total. Past and future hours are color-coded; data is sourced from Open-Meteo hourly precipitation.
-* 🔔 **Official Weather Alerts**: Fetches live official warnings (heavy rain, strong wind, typhoon, etc.) and displays a prominent warning banner.
-* 📊 **Intelligent Daily Summary**: Auto-generates a one-line summary based on current parameters and alerts, letting you grasp today's highlights at a glance.
+* 🔔 **Dedicated Weather Warning Banner**: Independently fetches live official warnings (`W-C0033-001`) from CWA and displays a dedicated hand-drawn banner between the location label and weather card. Prioritizes typhoons and severe hazards prominently, supports expanding additional alerts, and links directly to official CWA details; automatically hides when zero alerts are confirmed, decoupled from air quality status.
+* 📊 **Intelligent Daily Summary**: Auto-generates a one-line summary for daily weather routine based on temperature, rain probability, hourly rainfall, and AQI.
 * 🌿 **Real-time Air Quality (AQI & PM2.5)**: Matches the nearest monitoring station, shown as an inline strip at the bottom of the weather card with AQI and PM2.5, a colored status badge, and the station name.
 * 📅 **Weekly Forecast**: 7-day forecast with highlighted tomorrow's card, color-coded precipitation probability, and clear data source badges.
 * 🎨 **Healing Hand-drawn Design**: Warm light and dark chalkboard themes with hand-drawn borders and micro-animations.
@@ -99,6 +99,17 @@ To display real-time AQI and PM2.5 data, it is recommended to configure your Min
 ---
 
 ## 📢 Weather Data Info & Limitations
+
+<details>
+<summary><b>⚠️ Click to expand: CWA Weather Warning Data & Presentation Mechanism</b></summary>
+
+* **Data Source**: CWA Weather Warning Dataset (`W-C0033-001`, Weather Warnings by County/City).
+* **Schema Parsing & Specifications**: Adheres to the official CWA open data specifications (see [`W-C0033-001.pdf`](https://opendata.cwa.gov.tw/opendatadoc/Warning/W-C0033-001.pdf)) supporting typhoon alerts and hazard conditions (`records.location[].hazardConditions.hazards[].info` and `validTime`), matching target county names and filtering out expired warnings automatically.
+* **Deterministic Severity Ordering**: Warnings follow strict deterministic prioritization: Typhoon Warnings are placed at the top, followed by Extremely Torrential Rain, Torrential Rain, Heavy Rain, Strong Wind, Low Temperature, High Temperature, Dense Fog, etc. Multiple warnings can be expanded via native expandable details.
+* **Independent Lifecycle & Clear States**: Warning retrieval operates independently from MOENV AQI fetches; confirmed zero alerts hide the banner; connection or payload errors show a distinct temporarily unavailable state; missing CWA keys show an unconfigured state; demo mode deterministically showcases typhoon alerts clearly labeled with a DEMO tag.
+* **Safe Official Links**: The banner links directly to the verified static official CWA weather warning page ([`FIFOWS.html`](https://www.cwa.gov.tw/V8/E/P/Warning/FIFOWS.html)) without fabricated parameters or invented URLs.
+
+</details>
 
 <details>
 <summary><b>💧 Click to expand: Precipitation Probability Data Fusion (Weekly Forecast)</b></summary>
