@@ -276,6 +276,10 @@ const cwaKeyTestResult   = document.getElementById("cwa-key-test-result");
 const testMoenvKeyBtn    = document.getElementById("test-moenv-key-btn");
 const moenvKeyTestResult = document.getElementById("moenv-key-test-result");
 
+// Compact weather prompt slot state
+let isWarningActive = false;
+let lastSummaryData = null;
+
 // Weather Warning Banner DOM references
 const weatherWarningBanner       = document.getElementById("weather-warning-banner");
 const warningMainIconEl          = document.getElementById("warning-main-icon");
@@ -468,12 +472,18 @@ function generateTodaySummary(current, aqiVal) {
 }
 
 function renderTodaySummary(current, aqiVal) {
+  lastSummaryData = { current, aqiVal };
   const summary = generateTodaySummary(current, aqiVal);
-  todaySummaryIcon.textContent = summary.icon;
-  todaySummaryText.textContent = summary.text;
-  todaySummaryBar.classList.remove('hidden', 'alert-mode');
-  if (summary.isAlert) {
-    todaySummaryBar.classList.add('alert-mode');
+  if (todaySummaryIcon) todaySummaryIcon.textContent = summary.icon;
+  if (todaySummaryText) todaySummaryText.textContent = summary.text;
+  if (todaySummaryBar) {
+    todaySummaryBar.classList.remove('hidden', 'alert-mode');
+    if (summary.isAlert) {
+      todaySummaryBar.classList.add('alert-mode');
+    }
+    if (isWarningActive) {
+      todaySummaryBar.classList.add('hidden');
+    }
   }
 }
 
@@ -808,13 +818,21 @@ function getMockWeatherAlerts(county) {
 function renderWarningBanner({ status, county, alerts, isDemo }) {
   if (!weatherWarningBanner) return;
 
-  // Confirmed zero alerts: hide completely
+  // Confirmed zero alerts: hide completely and restore generic summary if available
   if (status === "ok" && (!alerts || alerts.length === 0)) {
+    isWarningActive = false;
     weatherWarningBanner.classList.add("hidden");
+    if (todaySummaryBar && lastSummaryData) {
+      todaySummaryBar.classList.remove("hidden");
+    }
     return;
   }
 
+  isWarningActive = true;
   weatherWarningBanner.classList.remove("hidden");
+  if (todaySummaryBar) {
+    todaySummaryBar.classList.add("hidden");
+  }
   const isEn = activeUILang === "en";
 
   warningDemoTagEl.classList.add("hidden");
@@ -907,6 +925,7 @@ let warningFetchSeq = 0;
 
 function resetWarningBanner() {
   warningFetchSeq++;
+  isWarningActive = false;
   if (!weatherWarningBanner) return;
   weatherWarningBanner.classList.add("hidden");
   warningMainTitleEl.textContent = "";
@@ -919,6 +938,9 @@ function resetWarningBanner() {
   }
   warningAdditionalListEl.innerHTML = "";
   warningDemoTagEl.classList.add("hidden");
+  if (todaySummaryBar && lastSummaryData) {
+    todaySummaryBar.classList.remove("hidden");
+  }
 }
 
 async function updateWeatherWarnings(county) {
