@@ -6,7 +6,6 @@ try { importScripts('city_county_data.js'); } catch(e) { console.warn('[BG] impo
 // Import shared weather calculation & fetch helpers (also used by popup.js)
 try { importScripts('weather_utils.js'); } catch(e) { console.warn('[BG] importScripts weather_utils failed:', e.message); }
 
-const CWA_API_BASE = "https://opendata.cwa.gov.tw/api/v1/rest/datastore";
 const ALARM_NAME = "weatherRefresh";
 const CACHE_KEY = "weatherCache";
 const LOCATIONS_KEY = "savedLocations";
