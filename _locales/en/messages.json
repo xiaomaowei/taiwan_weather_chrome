@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Cute Taiwan Weather"
+    "message": "Taiwan Weather"
   },
   "extDesc": {
-    "message": "Show current weather, temperature, feels-like temperature, humidity, precipitation, and 7-day forecast for townships across Taiwan. Cute hand-drawn theme."
+    "message": "Show current weather, temperature, feels-like temperature, humidity, precipitation, and 7-day forecast for townships across Taiwan. Minimal light and dark themes."
   },
   "settingsTitle": {
     "message": "Settings"
@@ -195,10 +195,10 @@
     "message": "Color Theme"
   },
   "themeLightBtn": {
-    "message": "Cute Pink (Light)"
+    "message": "Light"
   },
   "themeDarkBtn": {
-    "message": "Cool Grey-Blue (Dark)"
+    "message": "Dark"
   },
   "languageLabel": {
     "message": "Language"

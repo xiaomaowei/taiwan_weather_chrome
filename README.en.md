@@ -1,10 +1,10 @@
-# 🌦️ Taiwan Weather Chrome Extension (台灣天氣可愛手繪風 Chrome 擴充功能)
+# 🌦️ Taiwan Weather Chrome Extension (台灣天氣 Chrome 擴充功能)
 
 English | [繁體中文](./README.md)
 
 > **Current Version**: v2.3.12
 
-This is a Chrome browser weather extension tailored for Taiwan. Featuring a **warm and cute hand-drawn illustration style**, it supports real-time weather and weekly forecasts detailed down to the **township/district level**, allowing you to check weather conditions all over Taiwan at any time while browsing the web!
+This is a Chrome browser weather extension tailored for Taiwan. Featuring a **minimal dashboard design**, it supports real-time weather and weekly forecasts detailed down to the **township/district level**, allowing you to check weather conditions all over Taiwan at any time while browsing the web!
 
 <img width="360" height="600" alt="image" src="https://github.com/user-attachments/assets/cacfaa40-ab0f-4390-abfa-ee116a55c765" />
 
@@ -20,11 +20,11 @@ This is a Chrome browser weather extension tailored for Taiwan. Featuring a **wa
 * 🌦️ **Real-time Weather**: Temperature, apparent temperature, humidity, precipitation probability, wind speed/direction.
 * 🌧️ **Rainfall Alert**: Integrates CWA rain gauge API to display daily cumulative rainfall and hourly rainfall warnings (triggers a red breathing light alert when hourly rainfall ≥ 30 mm).
 * 📈 **12-Hour Rainfall Trend**: An hourly rainfall bar chart at the bottom of the popup, centered on "Now", showing the past 6 hours (actual observations) through the next 6 hours (forecast), with the period's cumulative total. Past and future hours are color-coded; data is sourced from Open-Meteo hourly precipitation.
-* 🔔 **Dedicated Weather Warning Banner**: Independently fetches live official warnings (`W-C0033-001`) from CWA and displays a dedicated hand-drawn banner between the location label and weather card. Prioritizes typhoons and severe hazards prominently, supports expanding additional alerts, and links directly to official CWA details; automatically hides when zero alerts are confirmed, decoupled from air quality status.
+* 🔔 **Dedicated Weather Warning Banner**: Independently fetches live official warnings (`W-C0033-001`) from CWA and displays a dedicated warning banner in the current weather card. Prioritizes typhoons and severe hazards prominently, supports expanding additional alerts, and links directly to official CWA details; automatically hides when zero alerts are confirmed, decoupled from air quality status.
 * 📊 **Intelligent Daily Summary**: Auto-generates a one-line summary for daily weather routine based on temperature, rain probability, hourly rainfall, and AQI.
 * 🌿 **Real-time Air Quality (AQI & PM2.5)**: Matches the nearest monitoring station, shown as an inline strip at the bottom of the weather card with AQI and PM2.5, a colored status badge, and the station name.
 * 📅 **Weekly Forecast**: 7-day forecast with highlighted tomorrow's card, color-coded precipitation probability, and clear data source badges.
-* 🎨 **Healing Hand-drawn Design**: Warm light and dark chalkboard themes with hand-drawn borders and micro-animations.
+* 🎨 **Minimal Dashboard**: Cool neutrals, cyan accents, line icons, and light and dark themes.
 * 🏷️ **Quick Area Switch**: Fuzzy search + one-click saving of frequently visited townships.
 * 🌡️ **Real-time Temperature Icon**: Extension toolbar icon shows live temperature and changes background color accordingly.
 * ⚡ **Caching & Performance**: Service Worker background caching and background proxy fetch to optimize API requests and bypass Manifest V3 limitations.
@@ -35,7 +35,7 @@ This is a Chrome browser weather extension tailored for Taiwan. Featuring a **wa
 
 ## 🛠️ Architecture
 
-* **Frontend Core**: HTML5, JavaScript (ES6+), Vanilla CSS (utilizing hand-drawn card layouts and responsive designs)
+* **Frontend Core**: HTML5, JavaScript (ES6+), Vanilla CSS (utilizing weather data cards and responsive designs)
 * **Extension Standard**: Chrome Extension Manifest V3
 * **Background Services**: Service Worker (`background.js`), Chrome Alarms API, Chrome Storage API
 * **Weather Data Source**: Central Weather Administration (CWA) Open Data API (primary data source)
@@ -179,16 +179,16 @@ taiwan_weather_chrome/
 
 ## 🎨 Themes & Customizations
 
-This extension supports both **"Hand-drawn Light Theme"** and **"Hand-drawn Dark Theme"**. The system automatically matches your OS color scheme, or you can manually override it in the settings panel:
+Choose **Light** or **Dark** in the settings panel:
 
-* **Light Theme**: A cozy hand-drawn cream parchment background, charcoal pencil borders, and cute colorful weather icons.
-* **Dark Theme**: Eye-care chalk-board dark blue background with bright white hand-drawn borders.
+* **Light Theme**: Cool gray background, white cards, and cyan accents.
+* **Dark Theme**: Deep navy background, subtle card borders, and bright cyan accents.
 
 ---
 
 ## 🤝 Contributions & Feedbacks
 
-If you encounter any issues or have feature requests (e.g., more hand-drawn doodles, extra weather parameters), feel free to open an [Issue](https://github.com/xiaomaowei/taiwan_weather_chrome/issues) or submit a Pull Request!
+If you encounter any issues or have feature requests (e.g., extra weather parameters), feel free to open an [Issue](https://github.com/xiaomaowei/taiwan_weather_chrome/issues) or submit a Pull Request!
 
 * **Author**: [xiaomaowei](https://github.com/xiaomaowei)
 * **License**: GNU GPL v3

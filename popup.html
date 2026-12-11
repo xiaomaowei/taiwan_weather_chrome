@@ -2,12 +2,8 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <title>可愛手繪台灣天氣</title>
+  <title>台灣天氣</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Fonts loaded via Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body class="cute-light-theme">
@@ -22,7 +18,7 @@
       </div>
       <!-- Settings Button -->
       <button id="settings-toggle-btn" class="icon-btn" data-i18n-title="settingsTitle" data-i18n-aria-label="settingsAriaLabel" title="設定" aria-label="設定">
-        <svg class="gear-icon" viewBox="0 0 24 24" width="24" height="24">
+        <svg viewBox="0 0 24 24" width="24" height="24">
           <path fill="currentColor" d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.47,5.34 14.86,5.08L14.47,2.42C14.43,2.18 14.22,2 13.97,2H9.97C9.72,2 9.51,2.18 9.47,2.42L9.08,5.08C8.47,5.34 7.9,5.66 7.38,6.05L4.89,5.05C4.67,4.96 4.4,5.05 4.28,5.27L2.28,8.73C2.16,8.95 2.21,9.22 2.4,9.37L4.51,11C4.47,11.34 4.45,11.67 4.45,12C4.45,12.33 4.47,12.65 4.51,12.97L2.4,14.63C2.21,14.78 2.16,15.05 2.28,15.27L4.28,18.73C4.4,18.95 4.67,19.04 4.89,18.95L7.38,17.95C7.9,18.34 8.47,18.66 9.08,18.92L9.47,21.58C9.51,21.82 9.72,22 9.97,22H13.97C14.22,22 14.43,21.82 14.47,21.58L14.86,18.92C15.47,18.66 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.04 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
         </svg>
       </button>
@@ -31,7 +27,10 @@
     <!-- Location Search Panel (always visible) -->
     <div id="location-search-panel" class="location-search-panel">
       <div class="search-input-row">
-        <span class="search-icon-label">🔍</span>
+        <svg class="search-icon-label" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6"/>
+          <path d="m15 15 5 5"/>
+        </svg>
         <input type="text" id="location-search-input" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="搜尋縣市或鄉鎮…" autocomplete="off" />
       </div>
       <div id="search-results" class="search-results hidden">
@@ -41,27 +40,15 @@
 
     <!-- State View: Loading Panel -->
     <div id="loading-panel" class="state-panel hidden">
-      <div class="cute-loader">
-        <div class="loader-cloud"></div>
-        <div class="loader-dots">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
+      <div class="weather-loader" aria-hidden="true"></div>
       <p class="loading-text" data-i18n="loadingText">正在讀取天氣資料...</p>
     </div>
 
     <!-- State View: Error Panel -->
     <div id="error-panel" class="state-panel hidden">
       <div class="error-illustration">
-        <svg viewBox="0 0 100 100" width="80" height="80">
-          <!-- Cute Sad Cloud -->
-          <path fill="#C5D1E8" stroke="#5A6D90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M30 65c-6 0-11-5-11-11 0-5 3-9 8-10 1-5 5-9 10-9 4 0 7 2 9 5a15 15 0 0 1 29 3c4 1 7 5 7 10 0 6-5 12-11 12H30z"/>
-          <!-- Sad Eyes -->
-          <path stroke="#5A6D90" stroke-width="2" stroke-linecap="round" d="M38 48l4 2 M58 48l-4 2" />
-          <!-- Crying Tears -->
-          <path fill="#5DAAFE" d="M39 54c0 1.5-.5 3-1.5 3s-1.5-1.5-1.5-3 .5-2 1.5-2 1.5.5 1.5 2zm18 1c0 1.5-.5 3-1.5 3s-1.5-1.5-1.5-3 .5-2 1.5-2 1.5.5 1.5 2z"/>
-          <!-- Sad Mouth -->
-          <path stroke="#5A6D90" stroke-width="2" stroke-linecap="round" fill="none" d="M45 57q3-3 6 0" />
+        <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 16.6a4 4 0 0 0-2-7.5A6 6 0 0 0 6.6 8 4.5 4.5 0 0 0 7 17h1m4-5v4m0 3h.01"/>
         </svg>
       </div>
       <p id="error-message" class="error-text" data-i18n="errorDefault">糟糕！連線失敗了。</p>
@@ -88,8 +75,8 @@
       <section class="current-weather-card">
         <div class="current-weather-top-row">
           <div class="current-weather-main">
-            <div id="current-icon" class="hand-drawn-icon animated-icon">
-              <!-- Animated Cute SVG Weather Icon injected via JS -->
+            <div id="current-icon" class="weather-icon">
+              <!-- Weather icon injected via JS -->
             </div>
             <div class="current-temp-container">
               <h1 id="current-temp">--°</h1>
@@ -97,30 +84,6 @@
             </div>
           </div>
 
-          <!-- Official Weather Warning Banner (compact slot) -->
-          <section id="weather-warning-banner" class="weather-warning-banner hidden" data-i18n-aria-label="warningBannerLabel" aria-label="氣象警特報" aria-live="polite">
-            <div class="warning-banner-main-row">
-              <div class="warning-title-wrap">
-                <span id="warning-main-icon" class="warning-icon" aria-hidden="true">⚠️</span>
-                <span id="warning-demo-tag" class="warning-demo-tag hidden" data-i18n="warningDemoTag">示範</span>
-                <span id="warning-main-title" class="warning-title">--</span>
-              </div>
-              <span id="warning-county-tag" class="warning-county-tag"></span>
-            </div>
-
-            <div id="warning-meta-row" class="warning-meta-row hidden">
-              <span id="warning-issue-time" class="warning-issue-time"></span>
-            </div>
-
-            <details id="warning-details-collapse" class="warning-details-collapse hidden">
-              <summary id="warning-details-summary" class="warning-details-summary"></summary>
-              <div id="warning-additional-list" class="warning-additional-list"></div>
-            </details>
-
-            <div class="warning-link-row">
-              <a id="warning-official-link" class="warning-official-link" href="https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html" target="_blank" rel="noopener noreferrer" data-i18n="warningOfficialLink">氣象署警特報詳情 ↗</a>
-            </div>
-          </section>
   
           <!-- Today's Summary Banner -->
           <div id="today-summary-bar" class="today-summary-bar hidden">
@@ -128,6 +91,31 @@
             <span id="today-summary-text" class="summary-text">--</span>
           </div>
         </div>
+
+        <!-- Official Weather Warning Banner -->
+        <section id="weather-warning-banner" class="weather-warning-banner hidden" data-i18n-aria-label="warningBannerLabel" aria-label="氣象警特報" aria-live="polite">
+          <div class="warning-banner-main-row">
+            <div class="warning-title-wrap">
+              <span id="warning-main-icon" class="warning-icon" aria-hidden="true">⚠️</span>
+              <span id="warning-demo-tag" class="warning-demo-tag hidden" data-i18n="warningDemoTag">示範</span>
+              <span id="warning-main-title" class="warning-title">--</span>
+            </div>
+            <span id="warning-county-tag" class="warning-county-tag"></span>
+          </div>
+
+          <div id="warning-meta-row" class="warning-meta-row hidden">
+            <span id="warning-issue-time" class="warning-issue-time"></span>
+          </div>
+
+          <details id="warning-details-collapse" class="warning-details-collapse hidden">
+            <summary id="warning-details-summary" class="warning-details-summary"></summary>
+            <div id="warning-additional-list" class="warning-additional-list"></div>
+          </details>
+
+          <div class="warning-link-row">
+            <a id="warning-official-link" class="warning-official-link" href="https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html" target="_blank" rel="noopener noreferrer" data-i18n="warningOfficialLink">氣象署警特報詳情 ↗</a>
+          </div>
+        </section>
 
         <!-- Weather details list -->
         <div class="weather-details-grid">
@@ -160,11 +148,8 @@
         <!-- Inline Air Quality Strip (AQI + PM2.5 only) -->
         <div id="aqi-inline" class="aqi-inline">
           <div class="aqi-inline-content">
-            <svg class="aqi-leaf-icon" viewBox="0 0 40 40" width="24" height="24">
-              <path d="M20 4 C10 8, 6 18, 8 28 C10 24, 14 20, 20 18 C26 20, 30 24, 32 28 C34 18, 30 8, 20 4Z" fill="var(--aqi-badge-bg, #a8e6cf)" stroke="var(--border-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M20 18 v14" stroke="var(--border-color)" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M20 22 Q16 19 14 21" stroke="var(--border-color)" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path d="M20 26 Q24 23 26 25" stroke="var(--border-color)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <svg class="aqi-leaf-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 4c0 8-2 13-9 13a4 4 0 0 1-4-4c0-7 5-9 13-9ZM4 20l9-9"/>
             </svg>
             <div class="aqi-data-row">
               <span class="aqi-label">AQI</span>
@@ -275,8 +260,8 @@
           <div class="form-group">
             <span class="form-label" data-i18n="themeLabel">選擇主題配色</span>
             <div class="theme-buttons">
-              <button id="theme-btn-light" class="theme-select-btn active" data-i18n="themeLightBtn">可愛粉白 (Light)</button>
-              <button id="theme-btn-dark" class="theme-select-btn" data-i18n="themeDarkBtn">舒適灰藍 (Dark)</button>
+              <button id="theme-btn-light" class="theme-select-btn active" data-i18n="themeLightBtn">淺色</button>
+              <button id="theme-btn-dark" class="theme-select-btn" data-i18n="themeDarkBtn">深色</button>
             </div>
           </div>
 

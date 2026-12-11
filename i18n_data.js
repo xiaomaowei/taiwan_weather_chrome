@@ -2,6 +2,11 @@
 // Provides geographic name translations (zh-TW ↔ en) and weather/wind direction
 // semantic mappings used by popup.js for multi-language rendering.
 
+const POPUP_THEME_LABELS = {
+  zh_TW: { appTitle: "台灣天氣", themeLightBtn: "淺色", themeDarkBtn: "深色" },
+  en: { appTitle: "Taiwan Weather", themeLightBtn: "Light", themeDarkBtn: "Dark" }
+};
+
 // ── County (City) Name Map ────────────────────────────────────────────────────
 // Key: Chinese county name → English name
 const COUNTY_NAME_EN = {

@@ -56,7 +56,7 @@ const I18N_STRINGS = {
     cacheTtl1h: "每 1 小時更新", cacheTtl3h: "每 3 小時更新",
     cacheTtl6h: "每 6 小時更新", cacheTtl12h: "每 12 小時更新",
     demoModeLabel: "示範模式 (使用模擬資料)",
-    themeLabel: "選擇主題配色", themeLightBtn: "可愛粉白 (Light)", themeDarkBtn: "舒適灰藍 (Dark)",
+    themeLabel: "選擇主題配色", ...POPUP_THEME_LABELS.zh_TW,
     languageLabel: "語言", langAuto: "自動偵測", langZhTW: "繁體中文", langEn: "English",
     favStarPrimaryTitle: "目前預設", favStarTitle: "設為預設", favRemoveTitle: "移除",
     favMaxAlert: "最多只能收藏 5 個位置！", favSaved: "已收藏",
@@ -122,7 +122,7 @@ const I18N_STRINGS = {
     cacheTtl1h: "Every 1 hour", cacheTtl3h: "Every 3 hours",
     cacheTtl6h: "Every 6 hours", cacheTtl12h: "Every 12 hours",
     demoModeLabel: "Demo Mode (use simulated data)",
-    themeLabel: "Color Theme", themeLightBtn: "Cute Pink (Light)", themeDarkBtn: "Cool Grey-Blue (Dark)",
+    themeLabel: "Color Theme", ...POPUP_THEME_LABELS.en,
     languageLabel: "Language", langAuto: "Auto-detect", langZhTW: "繁體中文", langEn: "English",
     favStarPrimaryTitle: "Current default", favStarTitle: "Set as default", favRemoveTitle: "Remove",
     favMaxAlert: "You can only save up to 5 locations!", favSaved: "Saved",
@@ -204,6 +204,7 @@ function applyI18nDOM() {
     el.setAttribute("aria-label", t(key));
   });
   // Update html lang attribute
+  document.title = t("appTitle");
   document.documentElement.lang = activeUILang === "en" ? "en" : "zh-TW";
 }
 
@@ -1019,99 +1020,19 @@ function getWeatherIconKey(wxText) {
   return "cloudy";
 }
 
+const CLOUD_ICON = '<path d="M6 16a4 4 0 1 1 .7-7.9A5.5 5.5 0 0 1 17 10a3 3 0 1 1 .5 6Z"/>';
 const WEATHER_SVGS = {
-  sunny: `
-    <svg class="animated-icon sun" viewBox="0 0 100 100">
-      <line x1="50" y1="8" x2="50" y2="18" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="50" y1="82" x2="50" y2="92" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="8" y1="50" x2="18" y2="50" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="82" y1="50" x2="92" y2="50" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="20" y1="20" x2="27" y2="27" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="73" y1="73" x2="80" y2="80" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="80" y1="20" x2="73" y2="27" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <line x1="27" y1="73" x2="20" y2="80" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <circle cx="50" cy="50" r="23" fill="var(--accent-secondary)" stroke="var(--border-color)" stroke-width="4" />
-      <circle cx="42" cy="46" r="2.5" fill="var(--border-color)" />
-      <circle cx="58" cy="46" r="2.5" fill="var(--border-color)" />
-      <circle cx="35" cy="52" r="3.5" fill="#ffaab3" opacity="0.85" />
-      <circle cx="65" cy="52" r="3.5" fill="#ffaab3" opacity="0.85" />
-      <path d="M45 54 Q50 59 55 54" stroke="var(--border-color)" stroke-width="3" fill="none" stroke-linecap="round" />
-    </svg>`,
-  cloudy: `
-    <svg class="animated-icon cloud-bounce" viewBox="0 0 100 100">
-      <circle cx="64" cy="36" r="16" fill="var(--accent-secondary)" stroke="var(--border-color)" stroke-width="3.5" />
-      <line x1="64" y1="12" x2="64" y2="16" stroke="var(--border-color)" stroke-width="3.5" stroke-linecap="round" />
-      <line x1="81" y1="19" x2="78" y2="22" stroke="var(--border-color)" stroke-width="3.5" stroke-linecap="round" />
-      <line x1="88" y1="36" x2="84" y2="36" stroke="var(--border-color)" stroke-width="3.5" stroke-linecap="round" />
-      <path fill="#ffffff" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
-        d="M 26 64 c -6 0 -11 -5 -11 -11 c 0 -5 3 -9 8 -10 c 1 -6 6 -10 12 -10 c 4 0 8 2 10 5 c 3 -6 9 -10 16 -10 c 9 0 16 7 16 16 c 0 1 0 2 0 3 c 4 1 7 5 7 10 c 0 6 -5 12 -11 12 Z" />
-      <circle cx="40" cy="50" r="2.5" fill="var(--border-color)" />
-      <circle cx="54" cy="50" r="2.5" fill="var(--border-color)" />
-      <circle cx="34" cy="55" r="3" fill="#ffaab3" opacity="0.8" />
-      <circle cx="60" cy="55" r="3" fill="#ffaab3" opacity="0.8" />
-      <path d="M 43 56 Q 47 59 51 56" stroke="var(--border-color)" stroke-width="2.5" fill="none" stroke-linecap="round" />
-    </svg>`,
-  overcast: `
-    <svg class="animated-icon cloud-bounce" viewBox="0 0 100 100">
-      <path fill="var(--accent-blue)" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
-        d="M 28 62 c -6 0 -11 -5 -11 -11 c 0 -5 3 -9 8 -10 c 1 -6 6 -10 12 -10 c 4 0 8 2 10 5 c 3 -6 9 -10 16 -10 c 9 0 16 7 16 16 c 0 1 0 2 0 3 c 4 1 7 5 7 10 c 0 6 -5 12 -11 12 Z" />
-      <circle cx="42" cy="48" r="2.5" fill="var(--border-color)" />
-      <circle cx="56" cy="48" r="2.5" fill="var(--border-color)" />
-      <circle cx="36" cy="53" r="3.5" fill="#ffaab3" opacity="0.85" />
-      <circle cx="62" cy="53" r="3.5" fill="#ffaab3" opacity="0.85" />
-      <path d="M 45 54 Q 49 57 53 54" stroke="var(--border-color)" stroke-width="2.5" fill="none" stroke-linecap="round" />
-    </svg>`,
-  rainy: `
-    <svg class="animated-icon rain-fall" viewBox="0 0 100 100">
-      <path fill="#b3c5d7" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
-        d="M 28 58 c -6 0 -11 -5 -11 -11 c 0 -5 3 -9 8 -10 c 1 -6 6 -10 12 -10 c 4 0 8 2 10 5 c 3 -6 9 -10 16 -10 c 9 0 16 7 16 16 c 0 1 0 2 0 3 c 4 1 7 5 7 10 c 0 6 -5 12 -11 12 Z" />
-      <circle cx="42" cy="44" r="2.5" fill="var(--border-color)" />
-      <circle cx="56" cy="44" r="2.5" fill="var(--border-color)" />
-      <path d="M 46 49 Q 49 52 52 49" stroke="var(--border-color)" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      <g class="rain-drops">
-        <path class="rain-drop" d="M28 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0s" />
-        <path class="rain-drop" d="M42 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.3s" />
-        <path class="rain-drop" d="M56 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.6s" />
-        <path class="rain-drop" d="M70 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.15s" />
-      </g>
-    </svg>`,
-  thunderstorm: `
-    <svg class="animated-icon rain-fall" viewBox="0 0 100 100">
-      <path fill="#8e9bb0" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
-        d="M 28 58 c -6 0 -11 -5 -11 -11 c 0 -5 3 -9 8 -10 c 1 -6 6 -10 12 -10 c 4 0 8 2 10 5 c 3 -6 9 -10 16 -10 c 9 0 16 7 16 16 c 0 1 0 2 0 3 c 4 1 7 5 7 10 c 0 6 -5 12 -11 12 Z" />
-      <circle cx="41" cy="43" r="2.5" fill="var(--border-color)" />
-      <circle cx="57" cy="43" r="2.5" fill="var(--border-color)" />
-      <circle cx="49" cy="49" r="3.5" fill="var(--border-color)" />
-      <polygon points="46,58 37,73 45,73 42,88 56,69 47,69" fill="var(--accent-secondary)" stroke="var(--border-color)" stroke-width="2" stroke-linejoin="round" />
-      <g class="rain-drops">
-        <path class="rain-drop" d="M25 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.1s" />
-        <path class="rain-drop" d="M62 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.4s" />
-        <path class="rain-drop" d="M72 66 v8" stroke="var(--accent-blue)" stroke-width="3" stroke-linecap="round" style="animation-delay: 0.7s" />
-      </g>
-    </svg>`,
-  snowy: `
-    <svg class="animated-icon cloud-bounce" viewBox="0 0 100 100">
-      <path fill="#f4f8fb" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
-        d="M 28 58 c -6 0 -11 -5 -11 -11 c 0 -5 3 -9 8 -10 c 1 -6 6 -10 12 -10 c 4 0 8 2 10 5 c 3 -6 9 -10 16 -10 c 9 0 16 7 16 16 c 0 1 0 2 0 3 c 4 1 7 5 7 10 c 0 6 -5 12 -11 12 Z" />
-      <path d="M 39 43 Q 42 39 45 43" stroke="var(--border-color)" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      <path d="M 53 43 Q 56 39 59 43" stroke="var(--border-color)" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      <path d="M 46 48 Q 49 51 52 48" stroke="var(--border-color)" stroke-width="2" fill="none" stroke-linecap="round" />
-      <circle cx="28" cy="70" r="3.5" fill="#ffffff" stroke="var(--border-color)" stroke-width="1.5" />
-      <circle cx="48" cy="73" r="3.5" fill="#ffffff" stroke="var(--border-color)" stroke-width="1.5" />
-      <circle cx="68" cy="69" r="3.5" fill="#ffffff" stroke="var(--border-color)" stroke-width="1.5" />
-    </svg>`,
-  windy: `
-    <svg class="animated-icon cloud-bounce" viewBox="0 0 100 100">
-      <path d="M15 36 Q38 24 60 36 T90 32" fill="none" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <path d="M28 48 Q50 60 72 48 T95 52" fill="none" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <path d="M10 62 Q32 50 54 62 T78 57" fill="none" stroke="var(--border-color)" stroke-width="4.5" stroke-linecap="round" />
-      <path d="M85 27 A5 5 0 1 1 80 32" fill="none" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" />
-      <path d="M90 47 A4 4 0 1 0 86 51" fill="none" stroke="var(--border-color)" stroke-width="4" stroke-linecap="round" />
-    </svg>`
+  sunny: '<g stroke="var(--accent-secondary)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g>',
+  cloudy: '<path d="M13 5a4 4 0 0 1 7 4m-2-5 .6-1.2M22 7l1-.4" stroke="var(--accent-secondary)"/>' + CLOUD_ICON,
+  overcast: CLOUD_ICON + '<path d="M4 19h13"/>',
+  rainy: CLOUD_ICON + '<path d="m8 18-1 3m5-3-1 3m5-3-1 3"/>',
+  thunderstorm: CLOUD_ICON + '<path d="m13 15-3 4h3l-2 3" stroke="var(--accent-secondary)"/>',
+  snowy: CLOUD_ICON + '<path d="M8 20h.01M12 22h.01M16 20h.01" stroke-width="2.4"/>',
+  windy: '<path d="M3 8h12a2 2 0 1 0-2-2m-9 6h15a2 2 0 1 1-2 2M3 16h8a2 2 0 1 1-2 2"/>'
 };
 
 function getSVGIconHtml(wxText) {
-  return WEATHER_SVGS[getWeatherIconKey(wxText)] || WEATHER_SVGS.cloudy;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WEATHER_SVGS[getWeatherIconKey(wxText)]}</svg>`;
 }
 
 // ── CWA API Parser ─────────────────────────────────────────────────────────────

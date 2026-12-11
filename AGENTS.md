@@ -6,7 +6,7 @@
 - **專案架構**：本專案為 Chrome Extension Manifest V3 架構，使用原生 HTML、CSS 與 ES6 JavaScript 開發；整合 CWA、MOENV 與 Open-Meteo APIs 提供即時氣象與預報資訊。
 - **模組職責劃分**：
   - `manifest.json`：定義擴充功能設定、權限（permissions）、Popup 進入點與 Background Service Worker。
-  - `popup.html` / `popup.css` / `popup.js`：Popup 介面結構、手繪風格樣式與 DOM 操作邏輯。
+  - `popup.html` / `popup.css` / `popup.js`：Popup 介面結構、簡約科技風樣式與 DOM 操作邏輯。
   - `background.js`：Service Worker，負責背景快取（caching）、鬧鐘排程（alarms）與工具列圖示更新（toolbar-icon updates）。
   - `weather_utils.js`：純氣象與資料處理共用輔助函式（browser-context-neutral weather helpers）；純共享邏輯，嚴禁存取 `chrome.*` API 或 DOM。
   - `city_county_data.js`：臺灣縣市與鄉鎮區地理對應資料。
@@ -16,7 +16,7 @@
 ## Coding Style & UI Conventions
 - **程式碼風格**：遵循既有風格，採用 2 個空格縮排（two-space indentation）、分號（semicolons）、雙引號字串（double-quoted strings）。變數與函式使用 `camelCase`，常數與 Storage 鍵值使用 `UPPER_SNAKE_CASE`（例如 `CACHE_KEY`）。
 - **職責分離**：DOM 操作邏輯保留於 `popup.js`；Chrome API 與背景處理集中於 `background.js`；純計算共享邏輯置於 `weather_utils.js`。
-- **UI 風格與佈局**：採用手繪風格（支援 Light / Dark 主題切換）與 Popup 窄畫面佈局，所有元件需嚴格考量寬度與空間限制。
+- **UI 風格與佈局**：採用簡約科技風（支援 Light / Dark 主題切換）與 Popup 窄畫面佈局，所有元件需嚴格考量寬度與空間限制。
 - **雙語支援**：支援繁體中文（`zh_TW`）與英文（`en`）。新增或修改 UI 可見文字時，必須同步更新 `_locales/`、`i18n_data.js` 與 `README.md` / `README.en.md`。
 
 ## Runtime Protection & Security

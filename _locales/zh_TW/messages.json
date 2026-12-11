@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "可愛手繪台灣天氣"
+    "message": "台灣天氣"
   },
   "extDesc": {
-    "message": "顯示台灣各鄉鎮當前天氣、溫度、體感溫度、相對濕度、降雨量（降雨機率），以及一週天氣預報。可愛手繪風格主題。"
+    "message": "顯示台灣各鄉鎮當前天氣、溫度、體感溫度、相對濕度、降雨量（降雨機率），以及一週天氣預報。支援簡約科技風淺色與深色主題。"
   },
   "settingsTitle": {
     "message": "設定"
@@ -195,10 +195,10 @@
     "message": "選擇主題配色"
   },
   "themeLightBtn": {
-    "message": "可愛粉白 (Light)"
+    "message": "淺色"
   },
   "themeDarkBtn": {
-    "message": "舒適灰藍 (Dark)"
+    "message": "深色"
   },
   "languageLabel": {
     "message": "語言"
