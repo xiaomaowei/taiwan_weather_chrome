@@ -3,7 +3,7 @@
     "message": "Taiwan Weather"
   },
   "extDesc": {
-    "message": "Show current weather, temperature, feels-like temperature, humidity, precipitation, and 7-day forecast for townships across Taiwan. Minimal light and dark themes."
+    "message": "See current weather and seven-day forecasts for townships across Taiwan. The forecast dashboard and radar console follow your system appearance."
   },
   "settingsTitle": {
     "message": "Settings"
@@ -116,6 +116,9 @@
   "labelWindDir": {
     "message": "Wind Direction"
   },
+  "rainTrendTitle": {
+    "message": "12-Hour Rainfall"
+  },
   "forecastTitle": {
     "message": "7-Day Forecast"
   },
@@ -190,15 +193,6 @@
   },
   "demoModeLabel": {
     "message": "Demo Mode (use simulated data)"
-  },
-  "themeLabel": {
-    "message": "Color Theme"
-  },
-  "themeLightBtn": {
-    "message": "Light"
-  },
-  "themeDarkBtn": {
-    "message": "Dark"
   },
   "languageLabel": {
     "message": "Language"

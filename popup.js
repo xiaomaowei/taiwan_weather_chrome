@@ -11,7 +11,6 @@ const DEFAULT_SETTINGS = {
   moenvApiKey: "",
   cacheTtlMinutes: 60,
   demoMode: false,
-  theme: "cute-light-theme",
   lang: "auto"
 };
 
@@ -56,7 +55,7 @@ const I18N_STRINGS = {
     cacheTtl1h: "每 1 小時更新", cacheTtl3h: "每 3 小時更新",
     cacheTtl6h: "每 6 小時更新", cacheTtl12h: "每 12 小時更新",
     demoModeLabel: "示範模式 (使用模擬資料)",
-    themeLabel: "選擇主題配色", ...POPUP_THEME_LABELS.zh_TW,
+    appTitle: POPUP_TITLES.zh_TW,
     languageLabel: "語言", langAuto: "自動偵測", langZhTW: "繁體中文", langEn: "English",
     favStarPrimaryTitle: "目前預設", favStarTitle: "設為預設", favRemoveTitle: "移除",
     favMaxAlert: "最多只能收藏 5 個位置！", favSaved: "已收藏",
@@ -122,7 +121,7 @@ const I18N_STRINGS = {
     cacheTtl1h: "Every 1 hour", cacheTtl3h: "Every 3 hours",
     cacheTtl6h: "Every 6 hours", cacheTtl12h: "Every 12 hours",
     demoModeLabel: "Demo Mode (use simulated data)",
-    themeLabel: "Color Theme", ...POPUP_THEME_LABELS.en,
+    appTitle: POPUP_TITLES.en,
     languageLabel: "Language", langAuto: "Auto-detect", langZhTW: "繁體中文", langEn: "English",
     favStarPrimaryTitle: "Current default", favStarTitle: "Set as default", favRemoveTitle: "Remove",
     favMaxAlert: "You can only save up to 5 locations!", favSaved: "Saved",
@@ -223,8 +222,6 @@ const apiKeyInput        = document.getElementById("api-key-input");
 const toggleKeyVisibility= document.getElementById("toggle-key-visibility");
 const demoModeSwitch     = document.getElementById("demo-mode-switch");
 const cacheTtlSelect     = document.getElementById("cache-ttl-select");
-const themeBtnLight      = document.getElementById("theme-btn-light");
-const themeBtnDark       = document.getElementById("theme-btn-dark");
 const langSelect         = document.getElementById("lang-select");
 
 const loadingPanel       = document.getElementById("loading-panel");
@@ -1142,7 +1139,11 @@ function renderWeather(weatherData, fromCache = false, cacheAge = "") {
     cacheAgeContainer.classList.add("hidden");
   }
 
-  // 7-column forecast grid
+  // Use a shared temperature scale for the light layout's daily ranges.
+  const temperatures = forecast.flatMap(day => [parseFloat(day.minT), parseFloat(day.maxT)])
+    .filter(Number.isFinite);
+  const scaleMin = Math.min(...temperatures) - 1;
+  const scaleWidth = Math.max(...temperatures) - scaleMin + 1;
   forecastListEl.innerHTML = "";
   forecast.forEach((day, idx) => {
     const col = document.createElement("div");
@@ -1163,11 +1164,19 @@ function renderWeather(weatherData, fromCache = false, cacheAge = "") {
       : day.wx;
     // Compute day label dynamically
     const dayLabel = getForecastDayLabel(day.dayIndex !== undefined ? day.dayIndex : idx, day.dayOfWeek !== undefined ? day.dayOfWeek : 0);
+    const low = parseFloat(day.minT);
+    const high = parseFloat(day.maxT);
+    const rangeMark = Number.isFinite(low) && Number.isFinite(high)
+      ? `<i style="left:${100 * (low - scaleMin) / scaleWidth}%;width:${100 * (high - low) / scaleWidth}%"></i>`
+      : "";
     col.innerHTML = `
       <span class="forecast-day-label">${dayLabel}</span>
       <span class="forecast-col-icon">${getSVGIconHtml(day.wx)}</span>
-      <span class="forecast-temp-max">${day.maxT}°</span>
-      <span class="forecast-temp-min">${day.minT}°</span>
+      <span class="forecast-range">
+        <span class="forecast-temp-min">${day.minT}°</span>
+        <span class="forecast-range-track" aria-hidden="true">${rangeMark}</span>
+        <span class="forecast-temp-max">${day.maxT}°</span>
+      </span>
       <span class="forecast-pop ${popClass}" title="${hasPop ? popVal + '% 降雨機率' : '無資料'}">${rainProbStr}</span>
       <span class="forecast-source-badge ${sourceLabel.toLowerCase()}" title="${sourceTip}">${sourceLabel}</span>
     `;
@@ -1620,12 +1629,6 @@ async function fetchWeather(force = false) {
 }
 
 // ── Settings ──────────────────────────────────────────────────────────────────
-function applyTheme(themeClass) {
-  document.body.className = themeClass;
-  themeBtnLight.classList.toggle("active", themeClass === "cute-light-theme");
-  themeBtnDark.classList.toggle("active", themeClass === "cute-dark-theme");
-}
-
 function saveSettings() {
   const key        = apiKeyInput.value.trim();
   const moenvKey   = moenvApiKeyInput.value.trim();
@@ -1771,18 +1774,6 @@ function bindEvents() {
     settingsOverlay.classList.remove("hidden");
   });
 
-  // Theme
-  themeBtnLight.addEventListener("click", () => {
-    currentSettings.theme = "cute-light-theme";
-    applyTheme("cute-light-theme");
-    storage.set({ [SETTINGS_KEY]: currentSettings });
-  });
-  themeBtnDark.addEventListener("click", () => {
-    currentSettings.theme = "cute-dark-theme";
-    applyTheme("cute-dark-theme");
-    storage.set({ [SETTINGS_KEY]: currentSettings });
-  });
-
   // Error retry
   errorRetryBtn.addEventListener("click", fetchWeather);
 }
@@ -1821,7 +1812,6 @@ function init() {
         settingsVersion.textContent = `v${version}`;
       }
 
-      applyTheme(currentSettings.theme || "cute-light-theme");
       renderFavoritesBar();
       fetchWeather();
     }

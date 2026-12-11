@@ -24,7 +24,7 @@ This is a Chrome browser weather extension tailored for Taiwan. Featuring a **mi
 * 📊 **Intelligent Daily Summary**: Auto-generates a one-line summary for daily weather routine based on temperature, rain probability, hourly rainfall, and AQI.
 * 🌿 **Real-time Air Quality (AQI & PM2.5)**: Matches the nearest monitoring station, shown as an inline strip at the bottom of the weather card with AQI and PM2.5, a colored status badge, and the station name.
 * 📅 **Weekly Forecast**: 7-day forecast with highlighted tomorrow's card, color-coded precipitation probability, and clear data source badges.
-* 🎨 **Minimal Dashboard**: Cool neutrals, cyan accents, line icons, and light and dark themes.
+* 🎨 **System Appearance**: The light forecast dashboard and dark radar console follow your system appearance.
 * 🏷️ **Quick Area Switch**: Fuzzy search + one-click saving of frequently visited townships.
 * 🌡️ **Real-time Temperature Icon**: Extension toolbar icon shows live temperature and changes background color accordingly.
 * ⚡ **Caching & Performance**: Service Worker background caching and background proxy fetch to optimize API requests and bypass Manifest V3 limitations.
@@ -164,7 +164,7 @@ taiwan_weather_chrome/
 ├── store_icons/          # Web Store promotional images & logos
 ├── manifest.json         # Extension manifest (V3)
 ├── popup.html            # Extension main window HTML structure
-├── popup.css             # Hand-drawn styled CSS stylesheet (Light & Dark themes)
+├── popup.css             # Popup stylesheet (Light & Dark themes)
 ├── popup.js              # Frontend interaction and UI rendering logic
 ├── background.js         # Service Worker (background update and toolbar icon painter)
 ├── city_county_data.js   # Taiwan city & district coordinate mapping
@@ -179,10 +179,10 @@ taiwan_weather_chrome/
 
 ## 🎨 Themes & Customizations
 
-Choose **Light** or **Dark** in the settings panel:
+The popup switches layouts as your system appearance changes.
 
-* **Light Theme**: Cool gray background, white cards, and cyan accents.
-* **Dark Theme**: Deep navy background, subtle card borders, and bright cyan accents.
+* **Light**: Modular weather metrics and daily low-to-high temperature ranges.
+* **Dark**: Radar-inspired current conditions with the 12-hour rainfall chart above the seven-day forecast.
 
 ---
 

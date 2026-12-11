@@ -16,7 +16,7 @@
 ## Coding Style & UI Conventions
 - **程式碼風格**：遵循既有風格，採用 2 個空格縮排（two-space indentation）、分號（semicolons）、雙引號字串（double-quoted strings）。變數與函式使用 `camelCase`，常數與 Storage 鍵值使用 `UPPER_SNAKE_CASE`（例如 `CACHE_KEY`）。
 - **職責分離**：DOM 操作邏輯保留於 `popup.js`；Chrome API 與背景處理集中於 `background.js`；純計算共享邏輯置於 `weather_utils.js`。
-- **UI 風格與佈局**：採用簡約科技風（支援 Light / Dark 主題切換）與 Popup 窄畫面佈局，所有元件需嚴格考量寬度與空間限制。
+- **UI 風格與佈局**：採用隨系統外觀切換的淺色模組化預報與深色雷達控制台與 Popup 窄畫面佈局，所有元件需嚴格考量寬度與空間限制。
 - **雙語支援**：支援繁體中文（`zh_TW`）與英文（`en`）。新增或修改 UI 可見文字時，必須同步更新 `_locales/`、`i18n_data.js` 與 `README.md` / `README.en.md`。
 
 ## Runtime Protection & Security
@@ -35,7 +35,7 @@
   - 解析驗證 `manifest.json` 與 `_locales/` 下所有 JSON 確保格式正確。
 - **擴充功能手動驗收**：
   - 變更驗證：受影響的 Popup 互動、強制重新整理（forced refresh）、關閉再重開 Popup 後設定持久化、檢查 Browser Console 與 Service Worker 錯誤。
-  - 模式與主題：檢查中英雙語切換、Light / Dark 主題切換。使用 Demo 模式進行可預測的 UI 檢查；個人 CWA 與 MOENV 金鑰僅能透過 Chrome storage 測試。
+  - 模式與主題：檢查中英雙語切換，以及系統淺色／深色外觀切換。使用 Demo 模式進行可預測的 UI 檢查；個人 CWA 與 MOENV 金鑰僅能透過 Chrome storage 測試。
   - 容錯與降級：針對 API 或快取變更，驗證網路斷線處理、過期快取容錯（stale-cache fallback），以及無 Key、Demo 模式與實際 API 可用時的降級行為。
 
 ## Source of Truth & Synchronization

@@ -3,7 +3,7 @@
     "message": "台灣天氣"
   },
   "extDesc": {
-    "message": "顯示台灣各鄉鎮當前天氣、溫度、體感溫度、相對濕度、降雨量（降雨機率），以及一週天氣預報。支援簡約科技風淺色與深色主題。"
+    "message": "顯示台灣各鄉鎮即時天氣與一週預報，並依系統外觀切換模組化預報與雷達控制台。"
   },
   "settingsTitle": {
     "message": "設定"
@@ -116,6 +116,9 @@
   "labelWindDir": {
     "message": "風向"
   },
+  "rainTrendTitle": {
+    "message": "12 小時雨量"
+  },
   "forecastTitle": {
     "message": "一週天氣預報"
   },
@@ -190,15 +193,6 @@
   },
   "demoModeLabel": {
     "message": "示範模式 (使用模擬資料)"
-  },
-  "themeLabel": {
-    "message": "選擇主題配色"
-  },
-  "themeLightBtn": {
-    "message": "淺色"
-  },
-  "themeDarkBtn": {
-    "message": "深色"
   },
   "languageLabel": {
     "message": "語言"

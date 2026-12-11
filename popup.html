@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="popup.css">
 </head>
-<body class="cute-light-theme">
+<body>
   <!-- Main Extension Container -->
   <div class="extension-container">
 
@@ -84,38 +84,37 @@
             </div>
           </div>
 
-  
+          <!-- Official Weather Warning Banner -->
+          <section id="weather-warning-banner" class="weather-warning-banner hidden" data-i18n-aria-label="warningBannerLabel" aria-label="氣象警特報" aria-live="polite">
+            <div class="warning-banner-main-row">
+              <div class="warning-title-wrap">
+                <span id="warning-main-icon" class="warning-icon" aria-hidden="true">⚠️</span>
+                <span id="warning-demo-tag" class="warning-demo-tag hidden" data-i18n="warningDemoTag">示範</span>
+                <span id="warning-main-title" class="warning-title">--</span>
+              </div>
+              <span id="warning-county-tag" class="warning-county-tag"></span>
+            </div>
+
+            <div id="warning-meta-row" class="warning-meta-row hidden">
+              <span id="warning-issue-time" class="warning-issue-time"></span>
+            </div>
+
+            <details id="warning-details-collapse" class="warning-details-collapse hidden">
+              <summary id="warning-details-summary" class="warning-details-summary"></summary>
+              <div id="warning-additional-list" class="warning-additional-list"></div>
+            </details>
+
+            <div class="warning-link-row">
+              <a id="warning-official-link" class="warning-official-link" href="https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html" target="_blank" rel="noopener noreferrer" data-i18n="warningOfficialLink">氣象署警特報詳情 ↗</a>
+            </div>
+          </section>
+
           <!-- Today's Summary Banner -->
           <div id="today-summary-bar" class="today-summary-bar hidden">
             <span id="today-summary-icon" class="summary-icon">🌤️</span>
             <span id="today-summary-text" class="summary-text">--</span>
           </div>
         </div>
-
-        <!-- Official Weather Warning Banner -->
-        <section id="weather-warning-banner" class="weather-warning-banner hidden" data-i18n-aria-label="warningBannerLabel" aria-label="氣象警特報" aria-live="polite">
-          <div class="warning-banner-main-row">
-            <div class="warning-title-wrap">
-              <span id="warning-main-icon" class="warning-icon" aria-hidden="true">⚠️</span>
-              <span id="warning-demo-tag" class="warning-demo-tag hidden" data-i18n="warningDemoTag">示範</span>
-              <span id="warning-main-title" class="warning-title">--</span>
-            </div>
-            <span id="warning-county-tag" class="warning-county-tag"></span>
-          </div>
-
-          <div id="warning-meta-row" class="warning-meta-row hidden">
-            <span id="warning-issue-time" class="warning-issue-time"></span>
-          </div>
-
-          <details id="warning-details-collapse" class="warning-details-collapse hidden">
-            <summary id="warning-details-summary" class="warning-details-summary"></summary>
-            <div id="warning-additional-list" class="warning-additional-list"></div>
-          </details>
-
-          <div class="warning-link-row">
-            <a id="warning-official-link" class="warning-official-link" href="https://www.cwa.gov.tw/V8/C/P/Warning/FIFOWS.html" target="_blank" rel="noopener noreferrer" data-i18n="warningOfficialLink">氣象署警特報詳情 ↗</a>
-          </div>
-        </section>
 
         <!-- Weather details list -->
         <div class="weather-details-grid">
@@ -169,6 +168,7 @@
 
       <!-- 7-Day Forecast Section -->
       <section class="forecast-section">
+        <h2 class="weather-section-heading" data-i18n="forecastTitle">一週天氣預報</h2>
         <div id="forecast-list" class="forecast-list">
           <!-- 7 Day forecast items will be dynamically injected here -->
         </div>
@@ -177,6 +177,7 @@
       <!-- 12-Hour Rain Trend (actual + forecast, past 6h → next 6h) -->
       <section id="rain-trend-section" class="rain-trend-section hidden">
         <div class="rain-trend-header">
+          <h2 class="weather-section-heading" data-i18n="rainTrendTitle">12 小時雨量</h2>
           <span id="rain-trend-total" class="rain-trend-total">-- mm</span>
         </div>
         <div id="rain-trend-chart" class="rain-trend-chart">
@@ -254,15 +255,6 @@
               <input type="checkbox" id="demo-mode-switch">
               <span class="slider"></span>
             </label>
-          </div>
-
-          <!-- Theme Selector -->
-          <div class="form-group">
-            <span class="form-label" data-i18n="themeLabel">選擇主題配色</span>
-            <div class="theme-buttons">
-              <button id="theme-btn-light" class="theme-select-btn active" data-i18n="themeLightBtn">淺色</button>
-              <button id="theme-btn-dark" class="theme-select-btn" data-i18n="themeDarkBtn">深色</button>
-            </div>
           </div>
 
           <!-- Language Selector -->
